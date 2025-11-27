@@ -1,0 +1,15 @@
+{% extends 'routes/base.html' %}
+{% block content %}
+<h2>Find Nth Node</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Search</button>
+</form>
+
+{% if result %}
+  <p><strong>Result:</strong> {{ result.code }}</p>
+{% elif form.is_bound %}
+  <p>No such node found (chain ended before reaching N).</p>
+{% endif %}
+{% endblock %}

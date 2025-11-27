@@ -1,0 +1,36 @@
+{% extends 'routes/base.html' %}
+
+{% block content %}
+<h2>All Airport Routes</h2>
+
+{% if routes %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Airport Code</th>
+            <th>Airport Name</th>
+            <th>Position</th>
+            <th>Duration (min)</th>
+            <th>Distance (km)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for route in routes %}
+        <tr>
+            <td>{{ route.airport.code }}</td>
+            <td>{{ route.airport.name }}</td>
+            <td>{{ route.position|title }}</td>
+            <td>{{ route.duration }}</td>
+            <td>{{ route.distance }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">
+    No routes found. <a href="{% url 'add_route' %}">Add the first route</a>
+</div>
+{% endif %}
+
+<a href="{% url 'add_route' %}" class="btn btn-primary">Add New Route</a>
+{% endblock %}

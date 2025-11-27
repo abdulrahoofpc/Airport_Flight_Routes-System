@@ -1,0 +1,29 @@
+{% extends 'routes/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <h2>Shortest Route Based on Duration</h2>
+        
+        {% if shortest %}
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Shortest Route</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Airport:</strong> {{ shortest.airport.code }} - {{ shortest.airport.name }}</p>
+                <p><strong>Position:</strong> {{ shortest.position|title }}</p>
+                <p><strong>Duration:</strong> {{ shortest.duration }} minutes</p>
+                <p><strong>Distance:</strong> {{ shortest.distance }} km</p>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-info mt-4">
+            No routes found. Please add some routes first.
+        </div>
+        {% endif %}
+        
+        <a href="{% url 'add_route' %}" class="btn btn-primary mt-3">Add New Route</a>
+    </div>
+</div>
+{% endblock %}

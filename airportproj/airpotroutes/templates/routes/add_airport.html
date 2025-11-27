@@ -1,0 +1,15 @@
+{% extends 'routes/base.html' %}
+{% block content %}
+<h2>Add Airport Route</h2>
+
+{% if form.errors %}
+    <p style="color:red;">Please fill all fields correctly.</p>
+{% endif %}
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Save</button>
+</form>
+{% endblock %}
+

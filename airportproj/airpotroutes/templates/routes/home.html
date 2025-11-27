@@ -1,0 +1,40 @@
+{% extends 'routes/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 text-center">
+        <h1>Flight Routes System</h1>
+        <p class="lead">Manage and analyze airport routes</p>
+        
+        <div class="row mt-5">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Find Nth Node</h5>
+                        <p class="card-text">Find the Nth left or right node in airport routes</p>
+                        <a href="{% url 'find_nth_node' %}" class="btn btn-primary">Go</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Longest Route</h5>
+                        <p class="card-text">Find the longest route based on duration</p>
+                        <a href="{% url 'longest_route' %}" class="btn btn-primary">Go</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Shortest Route</h5>
+                        <p class="card-text">Find the shortest route between airports</p>
+                        <a href="{% url 'shortest_route' %}" class="btn btn-primary">Go</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
